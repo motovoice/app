@@ -20,7 +20,7 @@ npm run licenses:generate    # writes src/utils/licenses.generated.json (gitigno
 - A fresh checkout needs `npm run licenses:generate` before `tsc`, because `LicensesModal` imports the generated JSON.
 - `package-lock.json` is committed and CI installs with `npm ci`, so every build uses the locked versions. Commit the lockfile with every dependency change.
 - `package.json` overrides `react-dom` to `$react`: expo-router pulls it in as a peer, and without the override npm resolves the latest react-dom, which needs a newer react and makes `npm install` fail.
-- `@livekit/react-native-webrtc` is pinned with `~`: its minor releases have changed the native WebRTC package (144.2.0 broke the Android build with `@livekit/react-native` 2.x). Upgrade it only together with `@livekit/react-native`, matching that package's peer range.
+- `@livekit/react-native-webrtc` is pinned to an exact version: its releases have changed the native WebRTC package (144.2.0 broke the Android build with `@livekit/react-native` 2.x), and 150.1.1/150.2.0 require the iOS pod `LiveKitWebRTC 150.7871.04`, which is not published on CocoaPods trunk, so `pod install` fails. Before upgrading, check that the podspec's `LiveKitWebRTC` version exists on trunk, and upgrade only together with `@livekit/react-native`, matching that package's peer range.
 
 ## Release
 
