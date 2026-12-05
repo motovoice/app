@@ -100,7 +100,7 @@ export default function ChannelScreen() {
     Alert.alert(
       t('channel.permissionDeniedTitle'),
       t('channel.permissionDeniedMessage'),
-      [{ text: 'OK', onPress: () => router.replace('/') }],
+      [{ text: 'OK', onPress: () => router.dismissTo('/') }],
       { cancelable: false }
     );
   }, [permissionDenied]);
@@ -134,7 +134,7 @@ export default function ChannelScreen() {
             onPress: () => {
               disconnect();
               api.leaveRoom(roomId, localDisplayName, roomServer).catch(reportAuthError);
-              router.replace('/');
+              router.dismissTo('/');
             },
           },
           {
@@ -143,7 +143,7 @@ export default function ChannelScreen() {
             onPress: async () => {
               disconnect();
               api.deleteRoom(roomId, deleteSecret ?? '', roomServer).catch(reportAuthError);
-              router.replace('/');
+              router.dismissTo('/');
             },
           },
         ]
@@ -160,7 +160,7 @@ export default function ChannelScreen() {
             onPress: () => {
               disconnect();
               api.leaveRoom(roomId, localDisplayName, roomServer).catch(reportAuthError);
-              router.replace('/');
+              router.dismissTo('/');
             },
           },
         ]
@@ -180,7 +180,7 @@ export default function ChannelScreen() {
       t('channel.closedMessage'),
       [{
         text: 'OK',
-        onPress: () => router.replace('/'),
+        onPress: () => router.dismissTo('/'),
       }],
       { cancelable: false }
     );

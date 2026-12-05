@@ -13,21 +13,21 @@ export default function JoinScreen() {
 
   useEffect(() => {
     if (!roomId) {
-      router.replace('/');
+      router.dismissTo('/');
       return;
     }
 
     const join = async () => {
       const displayName = await storage.getDisplayName();
       if (!displayName) {
-        router.replace('/');
+        router.dismissTo('/');
         return;
       }
 
       try {
         if (!server && !(await storage.getServerUrl())) {
           Alert.alert(t('generic.error'), t('scan.noServer'));
-          router.replace('/');
+          router.dismissTo('/');
           return;
         }
 
@@ -37,7 +37,7 @@ export default function JoinScreen() {
           const compat = checkCompatibility(health);
           if (!compat.compatible) {
             Alert.alert(t('generic.error'), t('setup.errorServerOutdated', { min: compat.minVersion, server: compat.serverVersion }));
-            router.replace('/');
+            router.dismissTo('/');
             return;
           }
         }
@@ -59,7 +59,7 @@ export default function JoinScreen() {
         if (e instanceof ApiError && e.status === 401) {
           Alert.alert(t('generic.error'), t('setup.wrongPassword'));
         }
-        router.replace('/');
+        router.dismissTo('/');
       }
     };
 
