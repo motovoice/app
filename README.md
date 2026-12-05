@@ -25,15 +25,16 @@
 
 
 ## Disclaimer
-I built MotoVoice mainly for myself, but decided to share it with everyone.
-Due to the fact, that I'm writing this app in my free time as a hobby, I can not garantue fast responses to issues or feature request. But I will do my best helping where I can.
+This is a free non-profit hobby project.
+
+**Don't actively use the app/phone while driving. Ride safe!**
 
 <!-- ABOUT THE PROJECT -->
 
 ## About The Project
 MotoVoice brings voice communication over IP to every intercom or headset.
 Create a voice channel and invite your friends via QR-Code or link.
-A channel is valid for 24 hours. After this, the channel gets automatically deleted.
+A voice channel is valid for 24 hours. After this, the channel gets automatically deleted.
 
 ## Reason behind the project
 I ride motorcycles in my free time and was connecting with friends via bluetooth intercoms while doing so. But I was not satisfied with the audio quality and the range of the intercoms. Also if people have different intercoms like Sena/Cardo..., there were always problems. So I decided to build an IP based solution which is easy to use and works with all intercoms/headsets.
@@ -61,6 +62,15 @@ There are a few tradeoffs in comparison to direct bluetooth intercom connections
 - You need an internet connection, if mobile data is interrupted (e.g. in a tunnel) the app tries to reconnect
 - Possibly a little bit higher voice latency depending on the server location
 
+## Installation
+
+### iOS
+- The app is available in the [App Store](https://apps.apple.com/de/app/motovoice/id6775539207)
+
+### Android
+- Due to changes by Google to the Play Store [tester requirements](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en), the app is only available as APK [here](https://github.com/motovoice/app/releases/latest)
+- You can also use [Obtainium](https://obtainium.imranr.dev/) for installing and keeping MotoVoice up to date
+
 ## Languages
 The app is currently available in German and English.
 
@@ -68,10 +78,6 @@ The app is currently available in German and English.
 I'm open to any suggestions, but when it comes to new features, I want to keep the app as simple as possible and focus on its core functions.
 
 ## This project uses AI-assisted development tools
-Due to the fact that I'm pretty new to mobile/frontend development, a lot of code is written by Claude. But I always review the code myself.
-
-### Tools
-- Claude Code (Anthropic) · claude-sonnet-4-6
 
 ### Oversight
 Human and AI co-author decisions; human reviews all output.
