@@ -24,7 +24,7 @@ npm run licenses:generate    # writes src/utils/licenses.generated.json (gitigno
 
 ## Release
 
-Pushing a tag `X.Y.Z` (or `X.Y.Z-suffix`, which is a prerelease) triggers [.github/workflows/release.yml](.github/workflows/release.yml). It builds an arm64 APK, an AAB (skipped for prereleases) and an IPA with local EAS builds, then creates a GitHub release with the APK. The app version comes from `APP_VERSION` (set from the tag) in [app.config.js](app.config.js). Secrets: `EXPO_TOKEN`, `ADI_TOKEN`.
+Pushing a tag `X.Y.Z` (or `X.Y.Z-suffix`, which is a prerelease) triggers [.github/workflows/release.yml](.github/workflows/release.yml). It builds an arm64 APK, an AAB (skipped for prereleases) and an IPA with local EAS builds (EAS profile `production`; prereleases use `preview`, ad hoc signed for registered devices), then creates a GitHub release with the APK. The app version comes from `APP_VERSION` (set from the tag) in [app.config.js](app.config.js). Secrets: `EXPO_TOKEN`, `ADI_TOKEN`.
 
 ## Architecture
 

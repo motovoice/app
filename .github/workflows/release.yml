@@ -157,14 +157,20 @@ jobs:
         run: npm install -g eas-cli
 
       - name: Build iOS IPA (local)
-        # Uses the "production-ios" profile from eas.json → produces an IPA.
+        # Releases use the "production" profile (App Store distribution).
+        # Prereleases (tag with "-") use the "preview" profile: internal
+        # distribution with an ad hoc provisioning profile, installable on the
+        # devices registered in EAS.
         # The signing credentials (distribution certificate + provisioning profile)
         # are fetched from your EAS account via EXPO_TOKEN.
         # One-time local setup: eas credentials --platform ios
+        # (for prereleases: register devices with eas device:create and set up
+        # the ad hoc profile once, e.g. with a local eas build --profile preview)
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
           APP_VERSION: ${{ github.ref_name }}
-        run: eas build --platform ios --profile production --local --non-interactive
+          EAS_PROFILE: ${{ contains(github.ref_name, '-') && 'preview' || 'production' }}
+        run: eas build --platform ios --profile "$EAS_PROFILE" --local --non-interactive
 
       - name: Rename IPA
         run: |
